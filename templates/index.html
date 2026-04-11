@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{  url_for('static',filename='css/style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>BINGO</title>
+</head>
+<body>
+    <audio id="bgmusic" loop>
+  <source src="{{ url_for('static', filename='music/background_music.mp3') }}" type="audio/mpeg">
+</audio>  
+    <header>
+        <div class="user">
+            <div class="user_photo">
+                <img src="{{  url_for('static',filename=user.profile_photo)}}" alt="user photo" class="photo" >
+            </div>
+            <div class="user_name">{{ user.username }}</div>
+        </div>
+        <div class="settings">
+            <a href="/settings"><button class="button"><i class="fa-solid fa-gear"></i></button></a>
+        </div>
+    </header>
+    <main>
+        <section class="main_content">
+            <div class="bingo">
+                BINGO
+            </div>
+            <div class="levels">
+                <div class="easy"><a href="/easy">EASY</a></div>
+                <div class="medium"><a href="/medium">MEDIUM </a></div>
+                <div class="hard"><a href="/hard"> HARD </a></div>
+            </div>
+        </section>
+    </main>
+</body>
+<script src="{{  url_for('static',filename='js/script.js')}}"></script>
+</html>

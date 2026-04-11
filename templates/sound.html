@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{  url_for('static',filename='css/sound.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Sound</title>
+</head>
+<body>
+    <audio id="bgmusic" loop>
+        <source src="{{ url_for('static', filename='music/background_music.mp3') }}" type="audio/mpeg">
+    </audio>
+    <header>
+        <div class="main">
+           <i class="fa-solid fa-volume-high"></i>
+            Sound
+        </div>
+    </header>
+    <main>
+        <div class="bg">
+            <div class="bg_text">
+                <i class="fa-solid fa-music"></i>
+                Set Background volume:
+            </div>
+            <div class="volume">
+                <input type="range" name="volume" id="volume" min="0" max="1" step="0.1">
+            </div>
+        </div>
+        <div class="bt">
+            <div class="bt_text">
+                <i class="fa-solid fa-toggle-on"></i>
+                Set button tap volume:
+            </div>
+            <div class="bt_vol">
+                <input type="range" name="bt_volume" id="bt_volume" min="0" max="1" step="0.1">
+            </div>
+        </div>
+    </main>
+    <script src="{{  url_for('static',filename='js/script.js')}}"></script>
+</body>
+</html>

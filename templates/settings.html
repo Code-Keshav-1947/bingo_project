@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>setting</title>
+    <link rel="stylesheet" href="{{  url_for('static',filename='css/sett.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+<audio id="bgmusic" loop>
+  <source src="{{ url_for('static', filename='music/background_music.mp3') }}" type="audio/mpeg">
+</audio>
+    <header>
+        <div class="set">
+            Setting
+        </div>
+    </header>
+    <main>
+        <div class="account">
+            <a href="/account">
+                <i class="fa-solid fa-circle-user"></i>
+                Manage your Account
+            </a>
+        </div>
+        <div class="sound">
+            <a href="/sound">
+               <i class="fa-solid fa-volume-high"></i> 
+                Sound
+            </a>
+        </div>
+        <div class="policy">
+            <a href="/privacy">
+                <i class="fa-solid fa-shield-halved"></i>
+                Privacy policy
+            </a>
+        </div>
+    </main>
+    <script src="{{  url_for('static',filename='js/script.js')}}"></script>
+</body>
+</html>
