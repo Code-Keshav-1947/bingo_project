@@ -17,7 +17,7 @@ header{
     margin: auto;
     margin-top: 5vh;
     border-radius: 10px;
-    box-shadow: 5px 6px 12px rgba(249, 249, 249, 0.4);
+    box-shadow: inset 0px 1px 20px 6px rgba(249, 249, 249, 0.4);
 }
 .grid{
     display: grid;

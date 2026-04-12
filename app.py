@@ -131,7 +131,23 @@ def medium():
 
 @app.route("/hard")
 def hard():
-    return render_template("hard.html")
+    game=Game.query.first()
+
+    if game is None:
+        user_grid  = genrate_num()
+        opponent_grid = genrate_num()
+
+        game=Game(
+            user_grid = str(user_grid),
+            opponent_grid = str(opponent_grid)
+        )
+        db.session.add(game)
+        db.session.commit()
+    else:
+        user_grid= eval(game.user_grid)
+        opponent_grid=eval(game.opponent_grid)
+
+    return render_template("hard.html",user_grid=user_grid,opponent_grid=opponent_grid)
 
 if __name__ == "__main__":
     app.run(debug=True, host='0.0.0.0')
