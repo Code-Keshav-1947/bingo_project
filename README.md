@@ -1,5 +1,17 @@
-it is a bingo game source code
-      features---->
-          ->Multiplayer
-          ->Modern
-          ->Database
+# BINGO game
+it is a multiplayer BINGO game enjoy it
+## Features
+- Responsive Navbar
+- Products Page
+- Contact Page
+- Mobile Friendly Design
+
+## Tech Used
+- HTML
+- CSS
+- JavaScript
+- Flask
+
+## Run Project
+pip install -r requirements.txt
+python app.py
