@@ -135,7 +135,12 @@ def easy():
         user_grid= json.loads(game.user_grid)
         opponent_grid=json.loads(game.opponent_grid)
 
-    return render_template("easy.html",user_grid=user_grid,opponent_grid=opponent_grid)
+    return render_template(
+    "easy.html",
+    user_grid=json.loads(game.user_grid),
+    opp_grid=json.loads(game.opponent_grid)
+    )
+
 
 @app.route("/medium")
 def medium():
@@ -187,12 +192,7 @@ def check():
     # 1. Check User's Bingo
     user_grid = reshape_grid(json.loads(game.user_grid), 5)
     user_bingo = check_bingo(user_grid, selected)
-
-    # 2. Opponent AI Logic
-    # The opponent automatically "marks" any number the user just called 
-    # OR you can draw a new random number for both.
     opp_grid_flat = json.loads(game.opponent_grid)
-    # Filter opponent's grid against numbers already called
     opp_selected = [n for n in opp_grid_flat if n in selected] 
     opp_bingo = check_bingo(reshape_grid(opp_grid_flat, 5), opp_selected)
 
@@ -201,32 +201,24 @@ def check():
         'opponent_bingo': opp_bingo
     })
 
-import random
-import json
-
-# Add 'called_numbers' to your Game model if you haven't already
-# class Game(db.Model):
-#    ...
-#    called_numbers = db.Column(db.Text, default='[]')
-
 @app.route('/draw_number', methods=['POST'])
 def draw_number():
     game = Game.query.first()
     called = json.loads(game.called_numbers)
-    
-    # Create a pool of remaining numbers
-    all_numbers = list(range(1, 26))
-    available = [n for n in all_numbers if n not in called]
-    
-    if not available:
+
+    if len(called) >= 25:
         return jsonify({'message': 'All numbers called!', 'over': True})
-    
-    new_number = random.choice(available)
+
+    if not called:
+        new_number = 1
+    else:
+        new_number = called[-1] + 1
+
     called.append(new_number)
-    
+
     game.called_numbers = json.dumps(called)
     db.session.commit()
-    
+
     return jsonify({'new_number': new_number, 'called': called})
 
 

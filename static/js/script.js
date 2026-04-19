@@ -2,7 +2,9 @@ let selected = [];
 let drawInterval;
 const music = document.getElementById("bgmusic");
 
-document.addEventListener("click", () => music.play(), { once: true });
+document.addEventListener("click", () => {
+    music.play().catch(()=>{});
+}, { once: true });
 
 function markNumber(element, number) {
     if (selected.includes(number)) return; // Prevent double cuts

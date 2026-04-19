@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bingo 1-25 - Easy Mode</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/level.css') }}">
-    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
     <audio id="bgmusic" loop>
@@ -25,7 +25,7 @@
     <div class="game-container">
         <div class="grid" id="user-grid">
             {% for num in user_grid %}
-            <div class="cell" data-num="{{ num }}" onclick="markNumber(this, {{ num }})">
+            <div class="cell" data-num="{{ num }}" onclick="markNumber(this, {{ num }} )">
                 <span class="num">{{ num }}</span>
                 <span class="cross"><i class="fa-solid fa-xmark"></i></span>
             </div>
