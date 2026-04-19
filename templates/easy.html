@@ -3,27 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Easy Mode</title>
-    <link rel="stylesheet" href="{{  url_for('static',filename='css/level.css')}}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Bingo 1-25 - Easy Mode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/level.css') }}">
+    <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 <body>
     <audio id="bgmusic" loop>
         <source src="{{ url_for('static', filename='music/background_music.mp3') }}" type="audio/mpeg">
     </audio>
-    <header>
-        <h1>Easy Mode</h1>
-    </header>
-    <div class="grid">
-        {% for num in user_grid %}
-            <div class="cell" onclick="playerMove(this)">
-                <span class="num">{{ num }}</span>
-                 <span class="cross">
-                     <i class="fa-solid fa-x"></i> 
-                </span>
-            </div>
-        {% endfor %}
+
+    <div class="caller-box">
+        <p>LATEST CALL</p>
+        <h2 id="current-number">--</h2>
+        <button id="start-btn" onclick="startAutoCaller()">START GAME</button>
     </div>
+
+    <div class="bingo-tracker">
+        <span id="letter-B">B</span><span id="letter-I">I</span><span id="letter-N">N</span><span id="letter-G">G</span><span id="letter-O">O</span>
+    </div>
+
+    <div class="game-container">
+        <div class="grid" id="user-grid">
+            {% for num in user_grid %}
+            <div class="cell" data-num="{{ num }}" onclick="markNumber(this, {{ num }})">
+                <span class="num">{{ num }}</span>
+                <span class="cross"><i class="fa-solid fa-xmark"></i></span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
-<script src="{{  url_for('static',filename='js/script.js')}}"></script>
 </html>

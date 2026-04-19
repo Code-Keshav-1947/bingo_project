@@ -18,25 +18,13 @@
         </div>
     </header>
     <main>
-        <div class="avatar-container">
-
-            <div class="avatar" onclick="changeAvatar('avatar1.png')">
-                <img src="{{ url_for('static', filename='img/avtar1.png') }}">
-            </div>
-            <div class="avatar" onclick="changeAvatar('img/avtar2.png')">
-                <img src="{{ url_for('static', filename='img/avtar2.png') }}">
-            </div>
-            <div class="avatar" onclick="changeAvatar('avatar3.png')">
-                <img src="{{ url_for('static', filename='img/avtar3.png') }}">
-            </div>
-            <div class="avatar" onclicsk="changeAvatar('avatar4.png')">
-                <img src="{{ url_for('static', filename='img/avtar4.png') }}">
-            </div>
-            <div class="avatar" onclick="changeAvatar('avatar5.png')">
-                <img src="{{ url_for('static', filename='img/avtar5.png') }}">
-            </div>
-
-        </div>
+        <form action="" method="get">
+            <label for="Edited-photo">
+                <input type="file">
+            </label>
+            <label for="edited-name">
+                <input type='text/number' placeholder="Enter your custom name">
+            </label>
         </form>
     </main>
     <script src="{{  url_for('static',filename='js/script.js')}}"></script>

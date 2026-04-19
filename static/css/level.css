@@ -1,65 +1,12 @@
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-body{
-    background-color: #0f172a;
-}
-header{
-    color: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid #334155;
-    width: 60vw;
-    height: 15vh;
-    margin: auto;
-    margin-top: 5vh;
-    border-radius: 10px;
-    box-shadow: inset 0px 1px 20px 6px rgba(249, 249, 249, 0.4);
-}
-.grid{
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    width: 50vw;
-    margin: auto;
-    margin-top: 5vh;
-    border: 2px solid #334155;
-    width: 99%;
-}
-.cell{
-background:#1e293b;
-padding:18px;
-border-radius:10px;
-text-align:center;
-font-size:18px;
-cursor:pointer;
-position:relative;
-color: #fff;
-box-shadow: 0 4px 12px rgba(249, 249, 249, 0.4);
-}
-
-.num{
-position:relative;
-z-index:1;
-}
-
-.cross{
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-font-size:28px;
-display:none;
-}
-
-.cell.marked .cross{
-display:block;
-color:red;
-}
-.cell.computer .cross{
-display:block;
-color:yellow;
-}
+body { background-color: #0f172a; color: white; text-align: center; font-family: sans-serif; }
+.caller-box { background: #1e293b; padding: 20px; border-bottom: 4px solid #3b82f6; }
+#current-number { font-size: 64px; color: #fbbf24; margin: 10px 0; transition: transform 0.3s; }
+.bingo-tracker { display: flex; justify-content: center; gap: 15px; margin: 20px 0; font-size: 40px; font-weight: 900; }
+.bingo-tracker span { color: #334155; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: 90vw; max-width: 450px; margin: auto; padding: 15px; background: #1e293b; border-radius: 12px; }
+.cell { aspect-ratio: 1/1; background: #334155; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 24px; position: relative; cursor: pointer; }
+.cell.marked { background: #0f172a; cursor: default; }
+.cell .cross { position: absolute; display: none; font-size: 40px; color: #ef4444; opacity: 0.8; }
+.cell.marked .cross { display: block; }
+.cell.marked .num { opacity: 0.2; }
+button { background: #3b82f6; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; }
